@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vapi-Landing</title>
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- prenavbar -->
+
+    <div class="upper-nav">
+        <p>Vapi raises $50M Series B to power the next generation of enterprise voice AI</p>
+        <a href="#"><kbd>READ MORE--&gt;</kbd></a>
+    </div>
+
+    <!-- Navbar -->
+
+    <header class="navbar">
+        <div class="nav-logo">
+            <a href="#">Vapi</a>
+        </div>
+        <div class="nav-menu">
+            <nav>
+                <ul>
+                    <li><a href="#">Platforms</a></li>
+                    <li><a href="#">Customers</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Resources</a></li>
+                    <li><a href="#">Docs</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="nav-btns">
+            <a href="#" class="signin-btn">sign in</a>
+            <a href="#" class="signup-btn">sign up</a>
+        </div>
+    </header>
+
+    <!-- Hero-Section -->
+
+    <div class="hero-section">
+        <div class="content">
+            <h1>Speak human to every customer</h1>
+            <p>
+                Build and deploy voice agents that deliver the outcomes you 
+                want at the scale your customers need.
+            </p>
+            <a href="#" class="contact-btn">Contact</a>
+            <br>
+            <!-- <select class="options" name="vapi" id="vapi">
+                <option value="Appointment">Appointment Schedule</option>
+                <option value="Support">customer Support</option>
+                <option value="Qualification">Lead Qualification</option>
+            </select> -->
+            <div class="dropdown">
+
+                <div class="dropdown-btn">
+
+                    <span id="selected-text">Appointment Scheduler</span>
+
+                    <span class="arrow">&#9662;</span>
+
+                </div>
+
+                <div class="dropdown-menu">
+
+                    <div class="dropdown-item active">
+                        Appointment Scheduler
+                    </div>
+
+                    <div class="dropdown-item">
+                        Customer Support
+                    </div>
+
+                    <div class="dropdown-item">
+                        Lead Qualification
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="empty-column">
+
+        </div>
+    </div>
+    
+    <!-- This section is added only to show sticky behaviour of navbar -->
+
+    <div class="hero">
+        <div class="">
+            <h1>Speak human to every customer</h1>
+            <p>
+                Build and deploy voice agents that deliver the outcomes you 
+                want at the scale your customers need.
+            </p>
+            <a href="#" class="-btn">Contact</a>
+            <br>
+            <select name="vapi" id="vapi">
+                <option value="Appointment">Appointment Schedule</option>
+                <option value="Support">customer Support</option>
+                <option value="Qualification">Lead Qualification</option>
+            </select>
+        </div>
+        <div class="-column">
+        </div>
+    </div>
+
+    <div class="zero">
+        <div class="">
+            <h1>Speak human to every customer</h1>
+            <p>
+                Build and deploy voice agents that deliver the outcomes you 
+                want at the scale your customers need.
+            </p>
+            <a href="#" class="-btn">Contact</a>
+            <br>
+            <select name="vapi" id="vapi">
+                <option value="Appointment">Appointment Schedule</option>
+                <option value="Support">customer Support</option>
+                <option value="Qualification">Lead Qualification</option>
+            </select>
+        </div>
+        <div class="-column">
+        </div>
+    </div>
+</body>
+<script>
+    const dropdown = document.querySelector(".dropdown");
+    const button = document.querySelector(".dropdown-btn");
+    const items = document.querySelectorAll(".dropdown-item");
+    const selected = document.getElementById("selected-text");
+
+// Open & Close
+
+    button.onclick = () => {
+
+        dropdown.classList.toggle("active");
+
+    };
+
+
+// Select Item
+
+    items.forEach(item=>{
+
+        item.onclick=()=>{
+
+            selected.innerText=item.innerText;
+
+            items.forEach(i=>i.classList.remove("active"));
+
+            item.classList.add("active");
+
+            dropdown.classList.remove("active");
+
+        }
+
+    });
+
+
+// Close when clicking outside
+
+    document.addEventListener("click",(e)=>{
+
+        if(!dropdown.contains(e.target)){
+
+            dropdown.classList.remove("active");
+
+        }
+
+    });
+</script>
+</html>
